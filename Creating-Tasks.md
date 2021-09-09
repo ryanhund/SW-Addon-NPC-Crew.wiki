@@ -2,7 +2,7 @@ Tasks are one of the basic building blocks of the addon. Tasks are called when p
 
 Task information is stored in a table located at `g_ships.<ship_name>.available_tasks`. Each task is an entry in the table. The index of the task is a string that players will type into chat to create the task. 
 
-The table entry's value is a function that returns a table, the formatting of which is described below. This function can take an arbitrary number of arguments (see below for example).
+The table entry's value is a function that returns a table, the formatting of which is described below. This function can take an arbitrary number of arguments (see Custom User Input for more information).
 
 Each task contains metadata and task components. Metadata includes information about the task, such as its priority level and the crewmembers assigned to it. Task components are the individual building blocks of the task, which are called sequentially during task execution.
 
