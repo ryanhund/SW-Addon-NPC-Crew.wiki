@@ -222,7 +222,7 @@ It is expected that most users of the addon will find value in creating lookup t
 ```
 In this example, the command `<ship_name> right standard rudder` (which is equivalent to `<ship_name> right standard` as discussed above), would result in a helm command of `0.5` and a dialogue box ordering `Right standard rudder`. The command `<ship_name> right 15` would result in a helm command of `0.3` and a dialogue box ordering `Right 15 degrees`. Note that because parameters are always passed as strings, in order to be parsed as a number it is necessary to use Lua's built-in function `tonumber()`.
 
-# A note on naming
+# A Note on Naming
 In order to find the desired task, the addon examines the chat command word by word, and when a task is found that matches the word or word(s), creates that task, passing any additional words as arguments. This means that it is possible to block tasks if they are improperly named. For example, imagine two tasks, one called `stop` and another called `stop engines`. If a player orders `<ship_name> stop engines`, the addon will call the task `stop` with one parameter, `'engines'`. `stop engines` will not be called in this scenario, and indeed cannot be called. To avoid this, give your tasks unique names that do not run the risk of interfering with each other.
 
 # Examples
@@ -286,4 +286,37 @@ This task will end when a player types `<ship_name> wake up` into chat. Because 
 } end,
 ```
 
-## Custom parameters
+## Tasks with extra functionality
+In order to execute properly, tasks need only return a table with the required parameters. However, they can be used to do more. The following is an example of a task that stores data, and performs input processing, prior to returning a table:
+```lua
+['ahead'] = function(...)
+	local order = table.concat({...}, ' ')
+	
+	local orders = {
+		['dead slow'] = 6,
+		['slow'] = 5,
+		['half'] = 4,
+		['tow mode'] = 3,
+		['full'] = 2,
+		['flank'] = 1,
+	}
+
+	local order = orders[order] and order or 'slow' --Check if the order is a valid phrase, otherwise, set to 'slow'
+
+	return{
+	name = 'throttle ahead',
+	priority = 1,
+	required_crew = {'Executive Officer', 'Helmsman'},
+
+	task_components = {
+		make_task_component('assign_crew'),
+		make_task_component('wait','wait1',0.5),
+		make_task_component('create_popup','Executive Officer','All ahead '..order),
+		make_task_component('wait','wait2',1),
+		make_task_component('create_popup','Helmsman','All ahead '..order..', aye'),
+		make_task_component('set_seated', 'Helmsman', 'Helmsman'),
+		make_task_component('set_keypad', 'NPC Engine Telegraph Order', orders[order]),
+		make_task_component('press_button', 'Telegraph NPC Control'),
+	}
+} end,
+```
