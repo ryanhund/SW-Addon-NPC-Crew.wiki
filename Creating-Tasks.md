@@ -145,6 +145,12 @@ Args:
 * `keypad_name`: (string) The name of the keypad as it appears on the vehicle. Keypad names must be unique.
 * `keypad_value`: (number) The value to set on the keypad. 
 
+## `spawn_task`
+Spawn another task.
+
+Args:
+* `task_command`: (string) The name of the task, plus any optional commands. Uses the same syntax as spawning tasks by chat, except without the vehicle name.
+
 # Custom User Input
 
 It is possible for users to pass additional information when starting a task. Anything typed after the name of the task at task creation will be passed to the task as a string. Each additional word is passed as an individual argument. 
