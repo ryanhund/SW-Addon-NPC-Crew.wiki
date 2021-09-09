@@ -1,8 +1,4 @@
-Tasks are one of the basic building blocks of the addon. Tasks are called when players enter specific commands in chat.
-
-This page explains how tasks are created. 
-
-# Creating a task
+Tasks are one of the basic building blocks of the addon. Tasks are called when players enter specific commands in chat. This page explains how tasks are created. 
 
 Task information is stored in a table located at `g_ships.<ship_name>.available_tasks`. Each task is an entry in the table. The index of the task is a string that players will type into chat to create the task. 
 
@@ -10,7 +6,7 @@ The table entry's value is a function that returns a table, the formatting of wh
 
 Each task contains metadata and task components. Metadata includes information about the task, such as its priority level and the crewmembers assigned to it. Task components are the individual building blocks of the task, which are called sequentially during task execution.
 
-## Metadata
+# Metadata
 
 * `name`: A string that describes the task's function. This is distinct from the index of the task, which is the actual text called by the player to start a task. This parameter is currently unused.
 * `priority`: A number denoting the priority level of the task. Tasks of greater or equal priority will override tasks of lesser priority. Note that lower numbers represent higher priority; priority `0` is the greatest possible priority level.
@@ -24,7 +20,7 @@ Each task contains metadata and task components. Metadata includes information a
 * `required_crew`: (optional) A table denoting the crew required for a task. Crew are referred to using their identifiers created in `g_ships.<ship_name>.crew`. 
 * `override_behavior`: (optional, defaults to `cancel`) What to do if the task is overridden. `cancel` ends the task immediately. `wait` pauses the task. Crew will return to it when the overriding task is complete.
 
-## Task Components
+# Task Components
 
 Task components are the basic building blocks of a task. They are called sequentially until task execution is complete. One task component is called per tick. If it returns `true`, the program moves onto the next component. If it returns `false`, it is run repeatedly until it returns `true`. 
 
