@@ -29,27 +29,27 @@ Task components are created using the `make_task_component()` function. The firs
 All values marked `optional` can be set to `nil` if they are unused.
 
 ## `assign_crew`
-Attempts to assign crewmembers to the task. If the crewmembers cannot be assigned to the task, usually because they are performing a task of higher priority, return `false` and end the task. Otherwise, return `true`. Must be called before any crew-related task components.
+Attempt to assign crewmembers to the task. If the crewmembers cannot be assigned to the task, usually because they are performing a task of higher priority, return `false` and end the task. Otherwise, return `true`. Must be called before any crew-related task components.
 
 Args:  
 * none
 
 ## `set_seated`
-Seats a character in the specified seat. The addon API does not return a success value, so it is possible for this component to fail silently.
+Seat a character in the specified seat. The addon API does not return a success value, so it is possible for this component to fail silently.
 
 Args: 
 * `char_name`: (string) The name of the character to be seated
 * `seat_name`: (string) The name of the seat as it appears on the vehicle. Seat names must be unique.
 
 ## `wait`
-Pauses task execution for a specific amount of time.
+Pause task execution for a specified amount of time.
 
 Args:
 * `wait_point_name`: (string) Unique name for each wait command. 
 * `wait_time`: (number) The wait time in seconds. 
 
 ## `press_button`
-Presses a button on the vehicle. Note that this button press only lasts for a single tick. Additionally, there is currently a bug that only allows toggle buttons to be set to `on` - they cannot be turned `off` using the addon API. Bug report: [https://geometa.co.uk/support/stormworks/269](https://geometa.co.uk/support/stormworks/269)
+Press a button on the vehicle. Note that this button press only lasts for a single tick. Additionally, there is currently a bug that only allows toggle buttons to be set to `on` - they cannot be turned `off` using the addon API. Bug report: [https://geometa.co.uk/support/stormworks/269](https://geometa.co.uk/support/stormworks/269)
 
 Args: 
 * `button_name`: (string) The name of the button as it appears on the vehicle. Button names must be unique.
@@ -139,7 +139,7 @@ Args:
 * `custom_slot`: (number, optional) Sets the item to a custom slot. Outfits default to slot `6` (they will not work in any other slot), and all other items default to slot 1.
 
 ## `set_keypad` 
-Sets the value of a keypad.
+Set the value of a keypad.
 
 Args:
 * `keypad_name`: (string) The name of the keypad as it appears on the vehicle. Keypad names must be unique.
