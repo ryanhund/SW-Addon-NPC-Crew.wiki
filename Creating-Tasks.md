@@ -144,3 +144,146 @@ Sets the value of a keypad.
 Args:
 * `keypad_name`: (string) The name of the keypad as it appears on the vehicle. Keypad names must be unique.
 * `keypad_value`: (number) The value to set on the keypad. 
+
+# Custom User Input
+
+It is possible for users to pass additional information when starting a task. Anything typed after the name of the task at task creation will be passed to the task as a string. Each additional word is passed as an individual argument. 
+
+Imagine a task called `turn` where users specify whether they want the vehicle to turn left or right:
+```lua
+['turn'] = function(direction) return {
+	name = 'Turn the ship',
+	priority = 1,
+	required_crew = {'Captain'},
+		
+	task_components = {
+		make_task_component('assign_crew'),
+		make_task_component('create_popup', 'Captain', 'Turning the ship to the '..direction),
+		make_task_component('press_button', 'turn_'..direction),
+	},
+```
+In this simple example, players can call the task by typing `<ship_name> turn left` or `<ship_name> turn right`, and the character will say the appropriate dialogue, then press a button named `turn_left` or `turn_right`. 
+
+Additional arguments are discarded. `<ship_name> turn left all the way` is evaluated identically to `<ship_name> turn left`.
+
+This task does not implement any form of error checking. If a player typed `<ship_name> turn foo`, the character would dutifully inform them that they were turning to foo, and attempt to press a (presumably nonexistent) button named `turn_foo`. 
+
+It is possible for tasks to pass a variable number of arguments using Lua's `...` operator:
+```lua 
+['say'] = function(...) 
+        local dialogue = table.concat({...}, ' ')
+
+        return {
+	name = 'Say a given phrase',
+	priority = 2,
+	required_crew = {'Captain'},
+		
+	task_components = {
+		make_task_component('assign_crew'),
+		make_task_component('create_popup', 'Captain', dialogue),
+	},
+} end,
+```
+The command `<ship_name> say Nice to meet you` would result in the a dialogue popup reading `Nice to meet you`. 
+
+It is expected that most users of the addon will find value in creating lookup tables to translate player commands to game commands:
+```lua
+['right'] = function(order) 
+	local orders = {
+		['standard'] = 0.5,
+		['full'] = 0.9,
+		['emergency'] = 1,
+	}
+	local output, to_rudder
+	
+	if tonumber(order) then 
+		to_rudder = (tonumber(order) / 100) * 2
+		output = tostring(order)..' degrees'
+	else 
+		to_rudder = orders[order] or orders.standard 
+		output = order..' rudder'
+	end 
+	
+	return{
+	name = 'Turn the rudder to the right',
+	priority = 1,
+	required_crew = {'Helmsman', 'Executive Officer'},
+
+	task_components = {
+		make_task_component('assign_crew'),
+		make_task_component('wait','wait1',0.5),
+		make_task_component('create_popup', 'Executive Officer', 'Right '..output),
+		make_task_component('wait','wait2',1),
+		make_task_component('create_popup', 'Helmsman', 'Right '..output..', aye'),
+		make_task_component('manipulate_helm', 'Helmsman', {axis_da = to_rudder}),
+
+	},
+} end,
+```
+In this example, the command `<ship_name> right standard rudder` (which is equivalent to `<ship_name> right standard` as discussed above), would result in a helm command of `0.5` and a dialogue box ordering `Right standard rudder`. The command `<ship_name> right 15` would result in a helm command of `0.3` and a dialogue box ordering `Right 15 degrees`. Note that because parameters are always passed as strings, in order to be parsed as a number it is necessary to use Lua's built-in function `tonumber()`.
+
+# A note on naming
+In order to find the desired task, the addon examines the chat command word by word, and when a task is found that matches the word or word(s), creates that task, passing any additional words as arguments. This means that it is possible to block tasks if they are improperly named. For example, imagine two tasks, one called `stop` and another called `stop engines`. If a player orders `<ship_name> stop engines`, the addon will call the task `stop` with one parameter, `'engines'`. `stop engines` will not be called in this scenario, and indeed cannot be called. To avoid this, give your tasks unique names that do not run the risk of interfering with each other.
+
+# Examples
+
+## Basic task and syntax
+
+```lua
+--The index of the table is a string that will be used by players to call the function. This function can be called by typing <ship_name> turn on the lights into chat.
+['turn on the lights'] = function() return { --Tasks consist of a function that returns a table. It is possible but not required to include other information the function.
+	name = 'Turns on the lights', --A descriptive name of the task.		
+        priority = 3, --Because tasks are constructed as tables, each element must be followed by a comma.
+	required_crew = {'Engineer'}, --Has to be a table even if there's only one
+		
+	task_components = {
+		make_task_component('assign_crew'),
+		make_task_component('set_seated', 'Engineer', 'Electrical Control'),
+		make_task_component('create_popup', 'Engineer', 'Waiting for main power', 1),
+		make_task_component('evaluate_conditional', 'bool_main_power'), -- This is a special case of the evaluate_conditional primitive that evaluates a boolean expression as-is. It is equivalent to 'bool_main_power', '==', true. 
+		make_task_component('create_popup', 'Engineer', 'Turning on the lights'),
+		make_task_component('wait', 'pre_switch_wait', 1.5), --Wait commands must have unique names. They can be descriptive or random.
+		make_task_component('press_button', 'Console Lights'), --As of Stormworks v1.2.26, toggle buttons can only be turned on and not off. 
+		make_task_component('wait', 'wait_for_console_lights', 0.7),
+		make_task_component('press_button', 'Exterior Lights'),
+		make_task_component('wait', 'wait_end', 2.5),
+		
+	},
+} end,
+```
+
+## High-priority tasks
+This task will override any other task because it has the highest possible priority.
+```lua
+['emergency naptime'] = function() return {
+	name = 'emergency nap',
+	priority = 0,
+	required_crew = {'Captain'},
+		
+	task_components = {
+		make_task_component('assign_crew'),
+		make_task_component('set_seated', 'Captain', 'bed1'),
+		make_task_component('wait', 'wait1', 7.5)
+	},
+} end,
+```
+
+## Wait for user input
+This task will end when a player types `<ship_name> wake up` into chat. Because `override_behavior` is set to `wait`, if it is overridden by a higher-priority task, it will pause and resume execution once the higher-priority task is complete. In this case, `Captain` will return to `bed1` and remain there until this task's requirements are fulfilled. 
+```lua
+['undefined naptime'] = function() return{
+	name = 'undefined naptime',
+	priority = 2,
+	required_crew = {'Captain'},
+	override_behavior = 'wait',
+
+	task_components = {
+		make_task_component('assign_crew'),
+		make_task_component('set_seated', 'Captain', 'bed1'),
+		make_task_component('await_user_input', 'wake up'),
+}
+
+} end,
+```
+
+## Custom parameters
