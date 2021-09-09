@@ -338,3 +338,32 @@ In order to execute properly, tasks need only return a table with the required p
 	}
 } end,
 ```
+
+## If/Then/Else
+
+In this example, `if_then_else` is used to check whether a davit crane is lowered into the water, measured with the sensor value `bool_crane_lowered`. If it is, no action is taken. If it is not, the `press_button` component runs to deploy the crane.
+
+Note that the second term (`{'bool_crane_lowered'}`) does not specify the task component, because it can only pass to `evaluate_conditional`. In the latter terms, the component (in this case `press_button`) must be specified, and arguments must be in the same order as they are in any other function call.
+```lua
+['prepare to retrieve RHIB'] = function() return{
+	name = 'Retrieve the RHIB',
+	priority = 2,
+	required_crew = {'Deckhand'},
+
+	task_components = {
+		make_task_component('assign_crew'),
+		make_task_component('wait','wait1', 2.5),
+		make_task_component('set_seated', 'Deckhand', 'Davit Controls'),
+		make_task_component('create_popup','Deckhand','Ready to retrieve RHIB on your command'),
+		make_task_component('if_then_else', {'bool_crane_lowered'}, nil, {'press_button', 'Deploy Crane'}),
+		make_task_component('await_user_input', 'retrieve RHIB'),
+		make_task_component('wait','wait2', 2),
+		make_task_component('create_popup','Deckhand','Copy, retrieving the RHIB'),
+		make_task_component('evaluate_conditional', 'bool_RHIB_connected'),
+		make_task_component('wait','wait3', 0.5),
+		make_task_component('create_popup','Deckhand','Raising RHIB Crane'),
+		make_task_component('press_button', 'Deploy Crane'),
+		make_task_component('wait','wait4', 10),
+
+	}
+} end,
