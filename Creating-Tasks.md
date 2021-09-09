@@ -62,7 +62,7 @@ Args:
 * `popup_text`: (string) The text the popup should display. Theoretically unlimited, although visual glitches occur if there are more than a dozen-ish words.
 * `popup_lifespawn`: (number, optional) How long to display the popup in seconds. The default can be set with the global variable `DEFAULT_POPUP_LIFESPAN`, which is set by default at 2 seconds.
 
-## `evaluate conditional`
+## `evaluate_conditional`
 Evaluate a conditional statement. Returns true if and only if the entire function is true.
 
 Args: Arguments to this function are variable and of arbitrary length. They must consist of alternating information to evaluate (either sensor names, boolean values, or numbers) and conditions to evaluate against. Conditions must be represented as strings.
