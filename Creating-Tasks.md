@@ -320,3 +320,21 @@ In order to execute properly, tasks need only return a table with the required p
 	}
 } end,
 ```
+
+## Give/Take Items
+```lua
+['fight fire'] = function() return{
+	name = 'fight fire',
+	priority = 0,
+	required_crew = {'Engineer'},
+
+	task_components = {
+		make_task_component('assign_crew'),
+		make_task_component('give_item', 'Engineer', 'fire_extinguisher', false, true), --this will set the fire extinguisher to slot 1 by default and make it active (ie, spraying fire suppressant)
+		make_task_component('give_item', 'Engineer', 'firefighter'),
+		make_task_component('wait', 'wait1', 5),
+		make_task_component('give_item', 'Engineer', 'fire_extinguisher', true, true),
+		make_task_component('give_item', 'Engineer', 'firefighter', true)
+	}
+} end,
+```
