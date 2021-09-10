@@ -1,0 +1,1 @@
+This reference is for users who want to develop their own vehicles to be fully compatible with the addon.
