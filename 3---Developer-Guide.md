@@ -47,6 +47,8 @@ If the table is not formatted in this way it will not work.
   * `location`: (function) needs to take this exact form, where `YOUR_SHIP_NAME` is the table index, without quotation marks: 
     * `location = function() return g_savedata.valid_ships.YOUR_SHIP_NAME end,`
   * `available_tasks`: (table) A list of tasks the vehicle can perform. See [Section 3.2](https://github.com/ryanhund/SW-Addon-NPC-Crew/wiki/3.2---Tasks) for how to create tasks.
+* Players will spawn your vehicle using the command `?spawnship <vehicle_name>`. Make sure it is memorable and easy to type.
+* You can have multiple vehicles in one addon file. They will be completely independent of each other - there will be no shared tasks or other attributes. The only features common to both vehicles are the routines listed in `g_crew_routines`, which can be shared across vehicles. 
 
 ## Data input and sensors
 
