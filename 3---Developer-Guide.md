@@ -5,7 +5,7 @@ This reference is for users who want to develop their own vehicles to be fully c
 * In order to create an addon-compatible vehicle, you will create a copy of the main addon and modify it by adding your vehicle and associated code.
 * You can then publish this addon to the workshop as an independent creation; however, you are responsible for keeping it up to date with the base version by copy-pasting updated code and pushing the updates to the workshop.
 * Vehicle spawn zones are included in the main addon, which means the base addon is required to be loaded alongside any custom version. Later in the development process, spawn zones will be spun off into their own addon.
-* It is recommended to download this vehicle-building toolkit <!!!> from the workshop, which provides a number of helpful pre-built items to help the script interface with the vehicle.
+* It is recommended to download this vehicle-building toolkit <!!!> from the workshop. It provides a number of helpful pre-built items to help the script interface with the vehicle.
 
 ## Creating a copy of the addon
 
