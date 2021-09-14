@@ -19,4 +19,32 @@ This reference is for users who want to develop their own vehicles to be fully c
 ## Adding a vehicle
 
 * Open the addon editor and create a new location. Use an empty ocean tile regardless of the vehicle type. 
+* Add your vehicle to the empty tile. If it is a boat, move it so that the ocean intersects with the vehicle's waterline. Do not rotate the vehicle from its default orientation.
+* Add the appropriate tags: <!!!> 
+* Next, go to the script file and create a new entry in `g_ships`, following the provided example. The index of the table entry should be the name you want players to use to spawn the vehicle. Please be careful to keep these names unique to prevent conflicts.
 
+> Throughout this documentation, you may see reference to variables with nautical names. This is an artifact of the fact that the addon was originally designed with ships in mind, and does not exclude ground vehicles or airplanes: they will still work with this addon.
+
+* The table's value is an empty function that returns another table; this is to allow players to spawn multiple instances of each ship without conflicts. This means that each entry in `g_ships` must take this form:
+```lua
+g_ships = {
+  Example = function() return {
+    name = 'Example',
+    --etc
+  }
+}
+```
+If the table is not formatted in this way it will not work.
+
+* Add the following parameters to your vehicle: 
+  * `name`: (string) The name of the class of vehicle. Should be the same as the table index.
+  * `sensors`: (table of strings) Descriptive names of the onboard instruments the vehicle can read. These names are for use inside the script only; they do not correspond to in-game names of dials or other instruments. For more information, see the section on sensors below. You will likely return to this list and update it frequently as you expand your vehicle's capabilities.
+  * `size`: (string) `small`, `medium`, or `large`. Used to determine which zones your vehicle can spawn in. In general, small vehicles are capable of fitting into small workbenches, large vehicles are roughly the length or width of large (unmodded) workbenches, and medium vehicles are somewhere in between.
+  * `vehicle_type`: (string) `boat`, `fixed_wing`, `rotorcraft`, or `ground`. Likewise used to determine which zones your vehicle can spawn in.
+  * `speed`: (number) Used to determine how fast the vehicle travels when it is unloaded, in kilometers per hour. This feature is not yet implemented as of beta-0.1. 
+  * `crew`: (table) The crew of your vehicle. See the section on crewmembers below.
+  * `location`: (function) needs to take this exact form, where <YOUR_SHIP_NAME> is the table index, without quotation marks: 
+```lua
+location = function() return g_savedata.valid_ships.YOUR_SHIP_NAME end,
+```
+  *`available_tasks`: (table) A list of tasks the vehicle can perform. See [Section 3.2](https://github.com/ryanhund/SW-Addon-NPC-Crew/wiki/3.2---Tasks) for how to create tasks.
