@@ -59,7 +59,7 @@ It is likely that you will need to access certain information from the vehicle i
 * If the variable is a boolean value, it will return `true` if the numerical input equals 1 and `false` otherwise. The vehicle building toolkit includes a microcontroller that converts boolean values into appropriate number values to output to the dial. 
 > Yes, this is actually the most efficient way to read boolean values into an addon script. If you want this to change, open a feature request with the devs! 
 * Tasks will now be able to read the gathered values. For more information, see [Section 3.2](https://github.com/ryanhund/SW-Addon-NPC-Crew/wiki/3.2---Tasks). 
-* Variable values are updated once per tick. 
+* Variable values are updated once per tick while the vehicle is loaded.
 
 ## Notes on the development process
 
