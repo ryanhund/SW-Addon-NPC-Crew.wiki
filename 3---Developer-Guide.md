@@ -47,4 +47,4 @@ If the table is not formatted in this way it will not work.
 ```lua
 location = function() return g_savedata.valid_ships.YOUR_SHIP_NAME end,
 ```
-  *`available_tasks`: (table) A list of tasks the vehicle can perform. See [Section 3.2](https://github.com/ryanhund/SW-Addon-NPC-Crew/wiki/3.2---Tasks) for how to create tasks.
+  * `available_tasks`: (table) A list of tasks the vehicle can perform. See [Section 3.2](https://github.com/ryanhund/SW-Addon-NPC-Crew/wiki/3.2---Tasks) for how to create tasks.
