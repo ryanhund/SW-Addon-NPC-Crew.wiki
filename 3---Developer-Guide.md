@@ -5,6 +5,7 @@ This reference is for users who want to develop their own vehicles to be fully c
 * In order to create an addon-compatible vehicle, you will create a copy of the main addon and modify it by adding your vehicle and associated code.
 * You can then publish this addon to the workshop as an independent creation; however, you are responsible for keeping it up to date with the base version by copy-pasting updated code and pushing the updates to the workshop.
 * Vehicle spawn zones are included in the main addon, which means the base addon is required to be loaded alongside any custom version. Later in the development process, spawn zones will be spun off into their own addon.
+* It is recommended to download this vehicle-building toolkit <!!!> from the workshop, which provides a number of helpful pre-built items to help the script interface with the vehicle.
 
 ## Creating a copy of the addon
 
@@ -43,8 +44,23 @@ If the table is not formatted in this way it will not work.
   * `vehicle_type`: (string) `boat`, `fixed_wing`, `rotorcraft`, or `ground`. Likewise used to determine which zones your vehicle can spawn in.
   * `speed`: (number) Used to determine how fast the vehicle travels when it is unloaded, in kilometers per hour. This feature is not yet implemented as of beta-0.1. 
   * `crew`: (table) The crew of your vehicle. See the section on crewmembers below.
-  * `location`: (function) needs to take this exact form, where <YOUR_SHIP_NAME> is the table index, without quotation marks: 
-```lua
-location = function() return g_savedata.valid_ships.YOUR_SHIP_NAME end,
-```
+  * `location`: (function) needs to take this exact form, where `YOUR_SHIP_NAME` is the table index, without quotation marks: 
+    * `location = function() return g_savedata.valid_ships.YOUR_SHIP_NAME end,`
   * `available_tasks`: (table) A list of tasks the vehicle can perform. See [Section 3.2](https://github.com/ryanhund/SW-Addon-NPC-Crew/wiki/3.2---Tasks) for how to create tasks.
+
+## Data input and sensors
+
+It is likely that you will need to access certain information from the vehicle in your script: either some aspect of the vehicle's internal state (such as whether a door is open or closed) or some data about the world (such as the vehicle's heading or current speed). This addon provides an interface that allows for numerical and boolean (on/off) information to be passed into the script via a system of named dials. 
+
+* In order to read data, first create an entry for the variable you want to read in `g_ships.<ship_name>.sensors`. Give it a descriptive name, because you will use this name to refer to the sensor when you are creating tasks. If your variable will be a boolean value, preface it with `bool_`. 
+* The addon will read from a series of dials, sequentially named `sensor1`, `sensor2`, and so on. A group of 30 dials can be copy-pasted from the vehicle building toolkit, downloadable from the workshop <!!!>. 
+* Order matters: the first entry in `g_ships.<ship_name>.sensors` will be read from `sensor1`. 
+* If the variable is a number value, simply connect its output to the input on the dial. Don't worry about changing the dial's properties; the script reads the value regardless of whether it is out of balance. 
+* If the variable is a boolean value, it will return `true` if the numerical input equals 1 and `false` otherwise. The vehicle building toolkit includes a microcontroller that converts boolean values into appropriate number values to output to the dial. 
+> Yes, this is actually the most efficient way to read boolean values into an addon script. If you want this to change, open a feature request with the devs! 
+* Tasks will now be able to read the gathered values. For more information, see [Section 3.2](https://github.com/ryanhund/SW-Addon-NPC-Crew/wiki/3.2---Tasks). 
+* Variable values are updated once per tick. 
+
+## Notes on the development process
+
+* In the process of testing your vehicle, you will frequently find yourself changing some element of the vehicle or code, spawning the vehicle, then returning to the addon editor to further tweak your changes. There is a bug that causes a crash to desktop when the addon editor is closed and there is a spawned vehicle controlled by that addon, so in order to safely test your code, make sure to run `?despawn <vehicle>` or `?despawnall` _before you open the addon editor_. Once you have made your changes, save the addon, close the addon editor, and run `?reload_scripts` to ensure that the changes are reflected in the game world. 
