@@ -43,7 +43,7 @@ If the table is not formatted in this way it will not work.
   * `size`: (string) `small`, `medium`, or `large`. Used to determine which zones your vehicle can spawn in. In general, small vehicles are capable of fitting into small workbenches, large vehicles are roughly the length or width of large (unmodded) workbenches, and medium vehicles are somewhere in between.
   * `vehicle_type`: (string) `boat`, `fixed_wing`, `rotorcraft`, or `ground`. Likewise used to determine which zones your vehicle can spawn in.
   * `speed`: (number) Used to determine how fast the vehicle travels when it is unloaded, in kilometers per hour. This feature is not yet implemented as of beta-0.1. 
-  * `crew`: (table) The crew of your vehicle. See [Section 3.1](https://github.com/ryanhund/SW-Addon-NPC-Crew/wiki/3.1---Crewmembers) on crewmembers..
+  * `crew`: (table) The crew of your vehicle. See [Section 3.1](https://github.com/ryanhund/SW-Addon-NPC-Crew/wiki/3.1---Crewmembers) on crewmembers.
   * `location`: (function) needs to take this exact form, where `YOUR_SHIP_NAME` is the table index, without quotation marks: 
     * `location = function() return g_savedata.valid_ships.YOUR_SHIP_NAME end,`
   * `available_tasks`: (table) A list of tasks the vehicle can perform. See [Section 3.2](https://github.com/ryanhund/SW-Addon-NPC-Crew/wiki/3.2---Tasks) for how to create tasks.
