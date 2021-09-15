@@ -10,7 +10,7 @@ This reference is for users who want to develop their own vehicles to be fully c
 ## Creating a copy of the addon
 
 * Open Stormworks, load a game in custom mode, and create a new addon. For consistency, please add the tag [FNPC] to the title of the addon as it appears on the workshop. 
-* From this github repository, copy the code from the file named <!!!>. Open it in your preferred text editor. If you are familiar with Github, you may also fork the repository and merge upstream changes that way. 
+* From this github repository, copy the code from the file named <!!!>. Open it in your preferred text editor. If you are familiar with Github, you may also fork the repository, which will help with merging upstream changes. 
 
 > Note: It is _highly recommended_ that you not use the Stormworks in-game IDE. I recommend [VSCode](https://code.visualstudio.com/) with the Lua extension. 
 
