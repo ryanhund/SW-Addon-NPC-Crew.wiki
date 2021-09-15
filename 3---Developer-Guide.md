@@ -32,7 +32,7 @@ g_ships = {
   Example = function() return {
     name = 'Example',
     --etc
-  }
+  } end,
 }
 ```
 If the table is not formatted in this way it will not work.
