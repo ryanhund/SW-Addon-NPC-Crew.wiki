@@ -5,7 +5,7 @@ This reference is for users who want to develop their own vehicles to be fully c
 * In order to create an addon-compatible vehicle, you will create a copy of the main addon and modify it by adding your vehicle and associated code.
 * You can then publish this addon to the workshop as an independent creation; however, you are responsible for keeping it up to date with the base version by copy-pasting updated code and pushing the updates to the workshop.
 * Vehicle spawn zones are included in the main addon, which means the base addon is required to be loaded alongside any custom version. Later in the development process, spawn zones will be spun off into their own addon.
-* It is recommended to download this vehicle-building toolkit <!!!> from the workshop. It provides a number of helpful pre-built items to help the script interface with the vehicle.
+* It is recommended to download this [vehicle-building toolkit](https://steamcommunity.com/sharedfiles/filedetails/?id=2602853760) from the workshop. It provides a number of helpful pre-built items to help the script interface with the vehicle.
 
 ## Creating a copy of the addon
 
@@ -55,7 +55,7 @@ If the table is not formatted in this way it will not work.
 It is likely that you will need to access certain information from the vehicle in your script: either some aspect of the vehicle's internal state (such as whether a door is open or closed) or some data about the world (such as the vehicle's heading or current speed). This addon provides an interface that allows for numerical and boolean (on/off) information to be passed into the script via a system of named dials. 
 
 * In order to read data, first create an entry for the variable you want to read in `g_ships.<ship_name>.sensors`. Give it a descriptive name, because you will use this name to refer to the sensor when you are creating tasks. If your variable will be a boolean value, preface it with `bool_`. 
-* The addon will read from a series of dials, sequentially named `sensor1`, `sensor2`, and so on. A group of 30 dials can be copy-pasted from the vehicle building toolkit, downloadable from the workshop <!!!>. 
+* The addon will read from a series of dials, sequentially named `sensor1`, `sensor2`, and so on. A group of 30 dials can be copy-pasted from the vehicle building toolkit, [downloadable from the workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=2602853760). 
 * Order matters: the first entry in `g_ships.<ship_name>.sensors` will be read from `sensor1`. 
 * If the variable is a number value, simply connect its output to the input on the dial. Don't worry about changing the dial's properties; the script reads the value regardless of whether it is out of balance. 
 * If the variable is a boolean value, it will return `true` if the numerical input equals 1 and `false` otherwise. The vehicle building toolkit includes a microcontroller that converts boolean values into appropriate number values to output to the dial. 
