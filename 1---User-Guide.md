@@ -14,4 +14,4 @@ Vehicles will spawn at the closest valid spawn zone. As of beta-0.1, there are s
 
 ## Creating a task
 
-Tasks can be created with `<vehicle_name> <task_name> <optional_parameters>`. 
+Tasks can be created with `<vehicle_name> <task_name> <optional_parameters>`. Try ordering the crew of Vanguard to drop anchor with `Vanguard drop anchor`.
