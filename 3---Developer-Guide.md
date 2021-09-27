@@ -19,9 +19,10 @@ This reference is for users who want to develop their own vehicles to be fully c
 
 ## Adding a vehicle
 
-* Open the addon editor and create a new location. Use an empty ocean tile regardless of the vehicle type. 
-* Add your vehicle to the empty tile. If it is a boat, move it so that the ocean intersects with the vehicle's waterline. Do not rotate the vehicle from its default orientation.
+* Open your addon in the addon editor and create a new mission location. Use an empty ocean tile regardless of the vehicle type. 
+* Add your vehicle to the empty tile. If it is a boat, move it up or down so that the ocean intersects with the vehicle's waterline. Do not rotate the vehicle from its default orientation.
 * Add the appropriate tags: `type=npc_ship,ship_name=YOUR_VEHICLE_NAME`.
+* The vehicle options should be false by default; they do not need to change.
 * Next, go to the script file and create a new entry in `g_ships`, following the provided example. The index of the table entry should be the name you want players to use to spawn the vehicle. Please be careful to keep these names unique to prevent conflicts.
 
 > Throughout this documentation, you may see reference to variables with nautical names. This is an artifact of the fact that the addon was originally designed with ships in mind, and does not exclude ground vehicles or airplanes: they will still work with this addon.
