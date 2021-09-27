@@ -12,7 +12,7 @@ This reference is for users who want to develop their own vehicles to be fully c
 * Open Stormworks, load a game in custom mode, and create a new addon. For consistency, please add the tag [FNPC] to the title of the addon if you plan to upload it to the workshop. 
 * From this github repository, copy the code from the file named <!!!>. Open it in your preferred text editor. If you are familiar with Github, you may also fork the repository, which will help with merging upstream changes. 
 
-> Note: It is _highly recommended_ that you not use the Stormworks in-game IDE. I recommend [VSCode](https://code.visualstudio.com/), a free and open-source text editor, with the Lua extension. 
+> Note: It is _highly recommended_ that you not use the Stormworks in-game IDE to edit code. I recommend [VSCode](https://code.visualstudio.com/), a free and open-source text editor, with the Lua extension. 
 
 * The file is separated into two parts. The first part of the file consists of code to be edited by the user. The second part of the code is boilerplate code that should not be modified. The beginning of the boilerplate section is denoted with a comment block. 
 * In order to test your build, copy the code into the in-game IDE, and save the addon. Then create a new savegame, making sure to select your addon from the list. Once you have loaded into the game, type ``?reload_scripts``. If you see a copyright notice, you're ready to start building.
