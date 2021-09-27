@@ -15,3 +15,13 @@ Vehicles will spawn at the closest valid spawn zone. As of beta-0.1, there are s
 ## Creating a task
 
 Tasks can be created with `<vehicle_name> <task_name> <optional_parameters>`. Try ordering the crew of Vanguard to drop anchor with `Vanguard drop anchor`.
+
+Most tasks have crewmembers assigned to them. A crewmember can only complete one task at a time, so if they are busy with a certain task and are ordered to do something else, their current task will either pause or end prematurely, as defined by the developer. Under the hood, tasks use a priority system to ensure that critical tasks, such as navigation and damage control, will always supersede less-important tasks. 
+
+## Routines
+
+Crewmembers have daily routines. You will see them take their duty stations, go to the wardroom to eat, and sleep in their bunks. Try to avoid occupying the same seats used by NPCs - this can cause them to get stuck. If this ever happens, you can reset their positions with `?resetcrew <vehicle_name>`. 
+
+## Despawning vehicles
+
+You can despawn a vehicle by name with the command `?despawn <vehicle_name>`. This will despawn the vehicle and all associated crewmembers. You can despawn all vehicles with the command `?despawnall`. 
