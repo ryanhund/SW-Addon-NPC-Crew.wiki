@@ -63,6 +63,10 @@ It is likely that you will need to access certain information from the vehicle i
 * Tasks will now be able to read the gathered values. For more information, see [Section 3.2](https://github.com/ryanhund/SW-Addon-NPC-Crew/wiki/3.2---Tasks). 
 * Variable values are updated once per tick while the vehicle is loaded.
 
+## Documentation
+
+Your vehicle is only as useful as its documentation. This wiki provides examples of the documentation for compatible vehicles. At a minimum, I recommend including a list of all tasks with short descriptions of the task and its parameters. 
+
 ## Notes on the development process
 
 * In the process of testing your vehicle, you will frequently find yourself changing some element of the vehicle or code, spawning the vehicle, then returning to the addon editor to further tweak your changes. There is a bug that causes a crash to desktop when the addon editor is closed and there is a spawned vehicle controlled by that addon, so in order to safely test your code, make sure to run `?despawn <vehicle>` or `?despawnall` _before you open the addon editor_. Once you have made your changes, save the addon, close the addon editor, and run `?reload_scripts` to ensure that the changes are reflected in the game world. 
